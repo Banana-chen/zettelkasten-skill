@@ -15,69 +15,64 @@ AI 會幫你**問問題、找相關舊卡、檢查卡片有沒有盲點、做健
 | 突然想到一句話、一個靈感 | 「幫我記一下：……」（原樣存進 `inbox/`，30 秒結束不打斷你） |
 | 沒時間想，先讓 AI 寫個草稿 | 「先幫我起草一張關於……的卡」（存成 `inbox/草稿 …`，之後再改寫成你的話） |
 | 有空時整理收集到的靈感 | 「幫我整理 inbox」 |
-| 剛讀完一篇文章／書、想寫成永久卡 | 「我剛讀完……，學到一個概念想寫成卡」（AI 最多問 3 個問題，陪你想清楚並連回舊卡） |
+| 剛讀完一篇文章／書、想寫成永久卡 | 「我剛讀完……，學到一個概念想寫成卡」（AI 最多問 3 個問題，寫前會先給你預覽確認） |
 | 自己寫了一張卡，想請 AI 幫看 | 「幫我看一下《卡片名稱》這張卡，這樣寫站得住嗎？」 |
 | 想知道卡片盒目前狀態 | 「幫我做一次卡片盒健檢」（找出孤兒卡、斷鏈、逾期 inbox、可以建 MOC 的主題） |
 | 開始新任務或寫作前先複習 | 「我要開始寫／做 X，先幫我複習相關的卡」 |
 
 ---
 
-## 開始使用（Windows + Codex 應用程式版）
+## 開始使用（本機 Agent 工具）
+
+適用於所有支援 Agent Skills（`.agents/skills`）的本機工具：**Codex（桌面版／CLI）、Claude Code、Gemini CLI、Antigravity IDE** 等，安裝一次即可共用。
 
 ### 準備工作
-先安裝 [Obsidian](https://obsidian.md/) 並建立一個筆記庫（Vault），記下這個資料夾的位置（例如 `C:\Users\你的名字\Documents\Obsidian Vault`）。
+先安裝 [Obsidian](https://obsidian.md/) 並建立一個筆記庫（Vault），記下資料夾位置（例如 Windows 的 `C:\Users\你的名字\Documents\Obsidian Vault`，或 macOS 的 `~/Documents/Obsidian Vault`）。
 
-### 步驟 1：安裝 Skill（免碰終端機）
+### 步驟 1：安裝 Skill（二選一）
 
-**方法 A：直接請 Codex 幫你裝（最簡單）**
-打開 Codex 應用程式，直接複製以下這段話貼給它：
+**方法 A：免碰終端機（推薦給非工程師，Windows / macOS 通用）**
+1. 直接打開你平常使用的 AI 工具，複製以下這段話貼給它：
 
-> 請幫我把 `https://github.com/Banana-chen/zettelkasten-skill` 這個 repository 下載並安裝到我的使用者全域 skill 資料夾 `%USERPROFILE%\.agents\skills\zettelkasten`，確保裡面有 `SKILL.md`、`references/` 和 `scripts/`。
+   > 請幫我把 `https://github.com/Banana-chen/zettelkasten-skill` 下載並安裝到全域 skill 資料夾 `~/.agents/skills/zettelkasten`（Windows 為 `%USERPROFILE%\.agents\skills\zettelkasten`），確保裡面有 `SKILL.md`、`references/` 和 `scripts/`。如果我用的是 Claude Code，也請幫我建 symlink 到 `~/.claude/skills/zettelkasten`。
 
-**方法 B：手動下載 ZIP**
-1. 點擊這個頁面右上角綠色的 **`<> Code`** → **`Download ZIP`**。
-2. 解壓縮後，把資料夾重新命名為 `zettelkasten`。
-3. 打開檔案總管，在網址列輸入 `%USERPROFILE%\.agents\skills` 按 Enter（如果資料夾不存在就新建一個）。
-4. 把 `zettelkasten` 整個資料夾放進去（確認裡面直接看得到 `SKILL.md`）。
+2. 或手動點擊本頁右上角 **`<> Code`** → **`Download ZIP`**，解壓縮並改名為 `zettelkasten`，放進 `%USERPROFILE%\.agents\skills\`（Windows）或 `~/.agents/skills/`（macOS / Linux）。
 
-### 步驟 2：重開 Codex
-**完全關閉並重新開啟** Codex 應用程式，它就會自動載入新的 Skill。
-
-### 步驟 3：告訴 Codex 你的 Obsidian 資料夾在哪裡
-打開一個新對話，直接輸入 `$zettelkasten`（或直接用自然語言）對它說：
-
-> 我的 Obsidian 資料夾在 `C:\Users\你的名字\Documents\Obsidian Vault`，請幫我建好 `~/.config/zettelkasten/config.json` 設定檔。裡面如果有我不屬於卡片盒的資料夾（例如 `日記`、`私人`），也幫我加進 `skip_dirs`。
-
-這樣就完成了！以後你只要正常對話，或輸入 `$zettelkasten` 就能啟動它。
-
-> **沒有裝 Python 也能用嗎？**
-> 可以！這個 Skill 附帶了一個輔助健檢腳本（`scripts/zk.py`），電腦有裝 Python 3 時跑起來更快更準；就算沒裝 Python，AI 也會自動改用內建的檔案讀取與搜尋功能完成健檢和找舊卡，不需要另外安裝開發工具。
-
----
-
-## 其他工具怎麼安裝
-
-### Claude Code / Gemini CLI / Antigravity IDE（共用同一份，推薦）
+**方法 B：使用終端機指令**
 
 ```bash
 git clone https://github.com/Banana-chen/zettelkasten-skill ~/.agents/skills/zettelkasten
+```
+
+如果同時使用 **Claude Code**，多補一行連結即可共用同一份：
+
+```bash
 ln -s ~/.agents/skills/zettelkasten ~/.claude/skills/zettelkasten
 ```
 
-### 只用 Claude Code
+### 步驟 2：重開工具並設定 Obsidian 路徑
+1. **重新開啟**你的 AI 工具（或開一個新對話）載入 Skill。
+2. 直接對它說（Codex 也可輸入 `$zettelkasten`，其他工具直接自然語言或 `/zettelkasten`）：
 
-```bash
-git clone https://github.com/Banana-chen/zettelkasten-skill ~/.claude/skills/zettelkasten
-```
+   > 我的 Obsidian 資料夾在 `＜貼上你的 Vault 路徑＞`，請幫我建好 `~/.config/zettelkasten/config.json` 設定檔。裡面如果有我不屬於卡片盒的資料夾（例如 `日記`、`私人`），也幫我加進 `skip_dirs`。
 
-### claude.ai 網頁版
+這樣就完成了！
+
+> **沒有裝 Python 也能用嗎？**
+> 可以。這個 Skill 附帶了輔助健檢腳本（`scripts/zk.py`），電腦有裝 Python 3 時跑起來更快更準；沒裝 Python 時，AI 會自動改用內建的檔案讀取與搜尋功能完成健檢和找舊卡，不需要另外安裝開發工具。
+
+---
+
+## 網頁版使用方式（claude.ai）
+
 前往右側 **Releases** 下載 `zettelkasten.skill`，在 claude.ai 的 **Settings → Capabilities → Skills** 上傳。
+
 > 注意：網頁版無法直接讀寫你電腦裡的 Obsidian 資料夾，AI 會陪你對話並整理好卡片文字，由你手動複製貼進 Obsidian。
 
 ---
 
 <details>
-<summary><strong>進階設定與專案結構（給想自訂規則或開發者參考）</strong></summary>
+<summary><strong>進階設定與檔案結構（給想自訂規則或開發者參考）</strong></summary>
 
 ### 設定檔：`~/.config/zettelkasten/config.json`（選填）
 
@@ -96,7 +91,7 @@ git clone https://github.com/Banana-chen/zettelkasten-skill ~/.claude/skills/zet
 
 - **Vault 路徑優先順序**：`--vault PATH` > 環境變數 `ZK_VAULT` > `config.json` 的 `"vault"` > `~/Documents/Obsidian Vault`。
 - **專案筆記**：依當前工作區或對話脈絡動態對應 `<專案名>/`（首次建立新資料夾前會先確認）；非專案場景（讀書、日常學習）自動跳過。
-- **範例**：`references/card-anatomy.md` 裡的具體範例取自作者真實 Vault，作為語氣與結構參考；等你累積幾張自己的好卡後，隨時可以換成你自己的範例。
+- **範例**：`references/` 裡的具體範例取自作者真實 Vault，作為語氣與結構參考；等你累積幾張自己的好卡後，隨時可以換成你自己的範例。
 
 ### 檔案結構
 
