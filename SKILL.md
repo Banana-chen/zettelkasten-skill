@@ -93,13 +93,13 @@ description: 卡片盒筆記法（Zettelkasten）的對話夥伴與管理員：�
 
 ### 處理 inbox
 
-先執行 `python3 -I ~/.agents/skills/zettelkasten/scripts/zk.py health` 看 inbox 逾期清單。逐張把內容讀給使用者，問一句：「這張要變永久卡、文獻筆記、進專案筆記，還是丟？」可以說出觀察（「這張裡我看到兩個主張」「這張是待辦不是知識」），但決定是他的。選永久卡的走下面的對話；選丟的直接刪；處理完刪掉 inbox 那張。一次處理一張，問完一張再下一張。
+先執行 `zk.py health`（見下方「工具」）看 inbox 逾期清單；若無法執行 Python，改直接列出 `inbox/` 檔案並檢查修改時間。逐張把內容讀給使用者，問一句：「這張要變永久卡、文獻筆記、進專案筆記，還是丟？」可以說出觀察（「這張裡我看到兩個主張」「這張是待辦不是知識」），但決定是他的。選永久卡的走下面的對話；選丟的直接刪；處理完刪掉 inbox 那張。一次處理一張，問完一張再下一張。
 
 遇到 AI 起草的 `草稿 …` 檔：把草稿一句一句讀給他，每句問「留、改、還是刪？」他說改就照他改的打；留下的句子算他認可。全部留著一字不改的，提醒一句這等於貼上，然後照他的決定做。
 
 ### 寫永久卡（對話）
 
-先默默做功課：執行 `python3 -I ~/.agents/skills/zettelkasten/scripts/zk.py related "關鍵詞"`，把前幾張候選卡**讀過內文**。然後一次只問一個問題，等回答再問下一個。**一張卡最多三個問題**（主張、為什麼、關聯各一），他已經說過的就不問：
+先默默做功課：執行 `zk.py related "關鍵詞"`（或用內建檔案搜尋在 Vault 找相關卡），把前幾張候選卡**讀過內文**。然後一次只問一個問題，等回答再問下一個。**一張卡最多三個問題**（主張、為什麼、關聯各一），他已經說過的就不問：
 
 1. **主張**：「用一句話說，這張卡要說什麼？」若他的話裡有兩個主張，指出來，問先寫哪一個。若 `related` 找到同概念的舊卡，先讀給他聽，問是補強那張還是真的新概念。
 2. **為什麼**：「為什麼成立？什麼情況下不成立？」
@@ -137,9 +137,7 @@ description: 卡片盒筆記法（Zettelkasten）的對話夥伴與管理員：�
 
 ### 盒檢與 MOC
 
-```
-python3 -I ~/.agents/skills/zettelkasten/scripts/zk.py health
-```
+執行此 skill 目錄下的 `scripts/zk.py health`（macOS/Linux 用 `python3 -I`，Windows 用 `python -I` 或 `py -3 -I`；若沒有 Python 環境，改用內建檔案搜尋掃描 Vault 裡的 `.md` 與 `[[...]]` 連結）。
 
 報告有：空白卡、短卡、孤兒卡、死巷卡、斷鏈、inbox 逾期、連結群。你的部分與使用者的部分分開：
 
@@ -174,8 +172,10 @@ python3 -I ~/.agents/skills/zettelkasten/scripts/zk.py health
 
 ## 工具
 
-`~/.agents/skills/zettelkasten/scripts/zk.py`（只用 Python 標準庫，唯讀；自動讀取 `~/.config/zettelkasten/config.json`，也支援 `--vault PATH`、`--config PATH`、`--skip DIR` 與環境變數 `ZK_VAULT`）：
+`scripts/zk.py`（位於此 skill 目錄下，例如 `~/.agents/skills/zettelkasten/scripts/zk.py` 或 Windows 的 `%USERPROFILE%\.agents\skills\zettelkasten\scripts\zk.py`；只用 Python 3 標準庫，唯讀；自動讀取 `~/.config/zettelkasten/config.json`，也支援 `--vault PATH`、`--config PATH`、`--skip DIR` 與環境變數 `ZK_VAULT`）：
 
+- **執行方式**：macOS/Linux 用 `python3 -I <skill目錄>/scripts/zk.py <指令>`；Windows 用 `python -I <skill目錄>\scripts\zk.py <指令>`（或 `py -3 -I`）。
+- **無 Python 備案**：若使用者電腦沒有安裝 Python 3，不要要求他安裝，直接改用你內建的檔案讀取與文字搜尋功能代替以下三個指令。
 - `health`：盒檢報告。
 - `related "關鍵詞…"`：按標題與內文重疊排序的相關卡，寫卡前與回顧時用。
 - `links "卡片標題"`：這張卡連出去和連進來的清單，補回連前確認用。

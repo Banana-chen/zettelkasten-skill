@@ -240,6 +240,9 @@ def parse_args(argv):
 
 
 if __name__ == "__main__":
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
     rest, config_path, cli_vault, cli_skips = parse_args(sys.argv[1:])
     if not rest or rest[0] not in ("health", "related", "links"):
         print(__doc__); sys.exit(1)
