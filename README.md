@@ -100,8 +100,10 @@ git clone https://github.com/Banana-chen/zettelkasten-skill ~/.claude/skills/zet
 
 ### 檔案結構
 
-- `SKILL.md`：魯曼八大原則、兩種速度（工作中快速捕捉／收工後慢速對話）與各模式操作流程。
-- `references/card-anatomy.md`：五種筆記的樣板、好卡與還不是卡的真實範例、寫卡與檢查卡片的問題清單。
+- `SKILL.md`：五條跨分支硬規則、Vault 設定、路由表與快模式（捕捉／起草、專案筆記、回顧）。
+- `references/writing-cards.md`：寫永久卡、處理 inbox、文獻筆記流程、寫前預覽確認門檻與筆記樣板。
+- `references/review-and-challenge.md`：魯曼八大原則、檢查卡片與挑戰模式、好卡與還不是卡的真實範例。
+- `references/health-and-moc.md`：卡片盒健檢分工與建立路線型 MOC 的對話流程與範例。
 - `scripts/zk.py`：僅使用 Python 3 標準庫的唯讀工具，提供 `health`（盒檢）、`related`（找相關卡）、`links`（查雙向連結），支援 macOS / Linux / Windows（UTF-8）。
 
 </details>
