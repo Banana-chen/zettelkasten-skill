@@ -1,16 +1,25 @@
 # zettelkasten
 
-A Claude Code skill that makes Claude a dialogue partner and clerk for a Luhmann-style Zettelkasten in an Obsidian vault.
+An agent skill (works with Claude Code, Gemini CLI, Antigravity, and other compatible agents) that turns your AI assistant into a dialogue partner and clerk for a Luhmann-style Zettelkasten in an Obsidian vault.
 
-Claude asks questions, finds related cards, checks cards against Luhmann's principles and files project facts. It does not write your thinking for you. Every sentence on a permanent card, every link reason and every MOC route comes from you; Claude types what you say. When you ask for a draft, it goes into `inbox/` marked as Claude's, and you keep, rewrite or delete it sentence by sentence before it becomes a card.
+The AI asks questions, finds related cards, checks cards against Luhmann's principles and files project facts. It does not write your thinking for you. Every sentence on a permanent card, every link reason and every MOC route comes from you; the AI types what you say. When you ask for a draft, it goes into `inbox/` marked as AI-drafted, and you keep, rewrite or delete it sentence by sentence before it becomes a card.
 
-The skill is written in Traditional Chinese and was built for one person's vault and project.
+The skill is written in Traditional Chinese.
 
 ## Install
 
-Clone into your Claude Code skills folder:
+### Shared across Claude Code, Gemini CLI, and Antigravity (Recommended)
 
+Clone into `~/.agents/skills/zettelkasten` and symlink it for Claude Code:
+
+```bash
+git clone https://github.com/Banana-chen/zettelkasten-skill ~/.agents/skills/zettelkasten
+ln -s ~/.agents/skills/zettelkasten ~/.claude/skills/zettelkasten
 ```
+
+### Claude Code only
+
+```bash
 git clone https://github.com/Banana-chen/zettelkasten-skill ~/.claude/skills/zettelkasten
 ```
 
@@ -18,12 +27,26 @@ On claude.ai, download `zettelkasten.skill` from the latest release and upload i
 
 `scripts/zk.py` needs Python 3 and uses only the standard library.
 
-## Adapt it to your vault
+## Configure for your vault
 
-- The vault path defaults to `~/Documents/Obsidian Vault`. Change it in `SKILL.md` and in `DEFAULT_VAULT` in `scripts/zk.py`.
-- Project notes go in a folder per project. The skill uses `Detective3/`; rename it to your project.
-- `scripts/zk.py` skips the folders listed in `SKIP_DIRS`. Replace them with the folders in your vault that are not part of the card box.
-- The examples in `references/card-anatomy.md` are real cards from the author's vault. Swap in your own once you have a few.
+No code edits are required. By default, `scripts/zk.py` uses `~/Documents/Obsidian Vault`, skips `.obsidian` and `.trash`, and looks for fleeting notes in `inbox/`.
+
+To customize your vault path or exclude personal folders, create an optional `~/.config/zettelkasten/config.json`:
+
+```json
+{
+  "vault": "~/Documents/Obsidian Vault",
+  "skip_dirs": ["private", "journal"],
+  "inbox": "inbox",
+  "stub_chars": 80,
+  "inbox_max_age_h": 48,
+  "moc_min": 6
+}
+```
+
+- **Vault path priority**: `--vault PATH` > `$ZK_VAULT` > `config.json` `"vault"` > `~/Documents/Obsidian Vault`.
+- **Project notes**: dynamically mapped to `<project-name>/` based on your current workspace or conversation context (confirmed before creating a new folder), and skipped outside project contexts.
+- **Examples**: the concrete examples in `references/card-anatomy.md` are real cards from the author's vault as style references; swap in your own once you have a few.
 
 ## How it is organised
 
