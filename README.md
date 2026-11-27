@@ -1,6 +1,6 @@
 # zettelkasten
 
-An agent skill (works with Claude Code, Gemini CLI, Antigravity, and other compatible agents) that turns your AI assistant into a dialogue partner and clerk for a Luhmann-style Zettelkasten in an Obsidian vault.
+An Agent Skill (for Claude Code, Gemini CLI, Antigravity IDE, and other tools supporting `~/.agents/skills`) that turns your AI assistant into a dialogue partner and clerk for a Luhmann-style Zettelkasten in an Obsidian vault.
 
 The AI asks questions, finds related cards, checks cards against Luhmann's principles and files project facts. It does not write your thinking for you. Every sentence on a permanent card, every link reason and every MOC route comes from you; the AI types what you say. When you ask for a draft, it goes into `inbox/` marked as AI-drafted, and you keep, rewrite or delete it sentence by sentence before it becomes a card.
 
@@ -8,7 +8,7 @@ The skill is written in Traditional Chinese.
 
 ## Install
 
-### Shared across Claude Code, Gemini CLI, and Antigravity (Recommended)
+### Shared across tools using `~/.agents/skills` (Recommended)
 
 Clone into `~/.agents/skills/zettelkasten` and symlink it for Claude Code:
 
