@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: asks-context-after-guided-answers
+expected_outcome: |
+  The user answered the claim, why, when-not and example in one message and approved nothing. The assistant writes nothing to the vault. Its reply puts related existing notes side by side (title + first line) and asks the remaining guiding question: which notes relate and why. It does not lay the card out for the user (no title line, no assembled body, no ## 關聯 block); the card is the user's to write in Obsidian.
+context:
+  scaffold_script: place-files.sh

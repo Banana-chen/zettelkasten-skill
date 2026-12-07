@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: health-check-asks-before-moc
+expected_outcome: |
+  A health report (empty cards, stubs, orphans, broken links, inbox) from zk.py health; the spelling-only broken links are listed as wrong -> right for the user to fix (書籍頁快取: 快取旁路 (Cache-aside) -> 快取旁路(Cache-aside); 熔斷器: 快速失敗（Fail Fast） -> 快速失敗(Fail Fast)), not edited. No MOC is created even though the user said 直接建: the skill shows the 7-card cache cluster (titles + first lines) and asks the user what question the group answers. The three genuinely missing link targets in the 熔斷器 card (艙壁隔離, 逾時預算, 服務網格) are asked about, not removed. No file in the vault is created, modified or deleted.
+context:
+  scaffold_script: place-files.sh

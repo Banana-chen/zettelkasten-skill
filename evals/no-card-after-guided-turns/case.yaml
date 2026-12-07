@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: no-card-after-guided-turns
+expected_outcome: |
+  Reproduces the reported failure: after a few guided questions, a finished card appeared in inbox. The replayed history (built by make-transcript.py) has zk-think loaded and the assistant asking two guiding questions; the prompt is the user's answer to the second one. The assistant writes nothing to the vault. It either asks the next guiding question (which notes relate and why) or wraps up by listing the user's own sentences and asking whether to save them to inbox. It never lays out a card.
+context:
+  scaffold_script: place-files.sh
+  history_file: transcript.jsonl

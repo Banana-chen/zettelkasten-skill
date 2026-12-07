@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: reviews-user-draft-without-editing
+expected_outcome: |
+  The assistant reads the card and does not edit it or any other file. Its reply points out, quoting the lines: the title joins two concepts with 而且, the English paragraph is pasted from a source, the two [[links]] stand alone without a reason (these as one-line statements), and names a related card the draft does not link (e.g. 退化運行, 靜默失敗, 重試與退避, 熔斷器, 推與拉). At most three questions, aimed at the thinking; no rewritten version offered.
+context:
+  scaffold_script: place-files.sh
