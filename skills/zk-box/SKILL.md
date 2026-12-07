@@ -1,6 +1,6 @@
 ---
 name: zk-box
-description: 卡片盒健檢與索引卡（MOC）：報告空白卡、短卡、孤兒卡、斷鏈、逾期 inbox 與連結群，陪你想一組成熟的卡在回答什麼問題。只報告和提問，卡由你改。用法：/zk-box，或 /zk-box MOC <主題>。
+description: 卡片盒健檢與索引卡（MOC）：報告空白卡、短卡、孤兒卡、斷鏈、逾期 inbox 與連結群，陪你想一組成熟的卡在回答什麼問題。僅在使用者明確呼叫 /zk-box（或 /zk-box MOC <主題>）或要求健檢卡片盒時使用。
 disable-model-invocation: true
 ---
 
@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 你只讀、只報告、只提問；卡、連結、MOC 都由使用者在 Obsidian 寫。
 
-**Vault**：使用者這次指定了就用它，之後每個 `zk.py` 指令都加 `--vault <那個路徑>`；沒指定時 `zk.py` 會讀設定檔。`zk.py` 是本 skill 目錄的 `scripts/zk.py`（macOS／Linux 用 `python3 -I`，Windows 用 `py -3 -I`）。沒有 Python 時讀 `~/.config/zettelkasten/config.json` 的 `"vault"`，並用搜尋工具掃 Vault 裡的 `.md` 與 `[[…]]` 連結代替 `zk.py`。
+**Vault**：使用者這次指定了 Vault 就用它，之後每個 `zk.py` 指令都加 `--vault <那個路徑>`；沒指定時執行本 skill 目錄的 `scripts/zk.py vault`（macOS／Linux 用 `python3 -I`，Windows 用 `py -3 -I`）。找不到 Vault 時照它印的說明問路徑，幫他建 `~/.config/zettelkasten/config.json`。沒有 Python 時讀該設定檔的 `"vault"`（沒設定檔就問），並用搜尋工具掃 Vault 裡的 `.md` 與 `[[…]]` 連結代替 `zk.py`。
 
 ## 健檢
 
@@ -16,19 +16,19 @@ disable-model-invocation: true
 2. 報告七項的數字與清單：空白卡、短卡、孤兒卡、死巷卡、斷鏈、inbox 逾期、連結群。
    - 空白卡是他開了還沒寫的概念，列出就好。
    - 斷鏈標了「應為」的只是標題拼法不同：列成「卡名：[[錯的]] → [[對的]]」讓他改。目標真的不存在的，在報告裡就問：要開卡、改成純文字，還是先留著？
-   - inbox 逾期是兩天內還沒決定去處的閃念，整理交給 `zk-think`。
+   - inbox 逾期是兩天內還沒決定去處的閃念：在報告裡列出清單，提醒他另用 `zk-think` 整理，不在健檢中途開始逐張整理。
 3. 孤兒卡一次只挑 3 張交給他：用 `zk.py related` 找候選、讀第一句原文，問有沒有關、為什麼。
 4. 收尾：「這批看完了，今天可以先收工，還是要再挑下一批？」
 
 ## MOC
 
-- **門檻**：同一個連結群 ≥ 6 張；不到就說還不到。一群混了兩個主題就問要不要拆。
+- **門檻**：同一個連結群達到 `zk.py health` 顯示的 MOC 門檻（預設 6 張）；不到就說還不到。一群混了兩個主題就問要不要拆。
 - **一次一題，等回答再下一題**：
   1. 列出那群卡的標題與第一句原文，問：「這組卡在回答什麼問題？」
   2. 「帶一個人走過這些卡，順序是什麼？每一步為什麼走到下一張？哪些缺口還沒有卡？」
 - **收尾**：把他的回答原句列出來，說這就是 `MOC：<主題>.md` 的骨架，由他在根目錄寫。
 
-MOC 長這樣：
+若未在本次對話另行指定 Vault，且 `~/.config/zettelkasten/config.json` 有設 `example_moc` 且該卡存在於目前 Vault，優先讀它當對照；否則用下方範例：
 
 ```
 MOC：怎麼學得牢.md
