@@ -1,6 +1,6 @@
 ---
 name: zk-check
-description: 檢查你在 Obsidian 寫好的一張卡：先問想法、再列形狀，拿你自己的好卡對照，驗收它入盒了沒有，最後問用完的閃念要不要刪。用法：/zk-check <卡片標題>；加上「挑戰」改成找反例。
+description: 檢查你在 Obsidian 寫好的一張卡：先問想法、再列形狀，拿好卡對照，驗收它入盒了沒有，最後問用完的閃念要不要刪。僅在使用者明確呼叫 /zk-check <卡片標題>（加上「挑戰」改成找反例）或要求檢查寫好的卡片時使用。
 disable-model-invocation: true
 ---
 
@@ -10,7 +10,7 @@ disable-model-invocation: true
 
 ## 步驟
 
-1. **讀**：使用者這次指定了 Vault 就用它，之後每個 `zk.py` 指令都加 `--vault <那個路徑>`；沒指定時用本 skill 目錄旁的 `../zk-box/scripts/zk.py vault` 找 Vault（macOS／Linux 用 `python3 -I`，Windows 用 `py -3 -I`；沒有 Python 時讀 `~/.config/zettelkasten/config.json` 的 `"vault"`，並用搜尋工具代替 `zk.py`），讀那張卡。`zk.py links "<標題>"` 看它連出去和連進來的卡；`zk.py related "<主張的關鍵詞>"` 找鄰居，讀它們的內文。
+1. **讀**：使用者這次指定了 Vault 就用它，之後每個 `zk.py` 指令都加 `--vault <那個路徑>`；沒指定時執行本 skill 目錄旁的 `../zk-box/scripts/zk.py vault`（macOS／Linux 用 `python3 -I`，Windows 用 `py -3 -I`）。找不到 Vault 時照它印的說明問路徑，幫他建 `~/.config/zettelkasten/config.json`。沒有 Python 時讀該設定檔的 `"vault"`（沒設定檔就問），並用搜尋工具掃 Vault 裡的 `.md` 與 `[[…]]` 連結代替 `zk.py`。讀那張卡，用 `zk.py links "<標題>"` 看它連出去和連進來的卡，用 `zk.py related "<主張的關鍵詞>"` 找鄰居並讀它們的內文。
 2. **想法問題**：最多三題，一起列出。每題引用原句，只問一句、一個問號；追問等他回答後再問。從這三個方向挑：
    - 主張站得住嗎：找一個反例或邊界，最好來自他做過的專案。
    - 連結理由成立嗎：理由和兩張卡的原句對得上嗎。
@@ -33,6 +33,8 @@ disable-model-invocation: true
 他加上「挑戰」時，跳過 2～4，只對這張卡找反例和邊界，一次一題，最多三題：「這主張在什麼情況下是錯的？」「它和 [[X]] 的主張衝突嗎？」「你做過的系統裡有沒有反例？」三題答完或他喊停，說一句「這張看完了，到這裡可以收工」。
 
 ## 好卡範例（對照用）
+
+若未在本次對話另行指定 Vault，且 `~/.config/zettelkasten/config.json` 有設 `example_cards` 且那些卡存在於目前 Vault，優先讀它們當對照；否則用下方範例：
 
 - **`提取練習`**：標題是概念本身；第一句就是判斷標準（「闔上書說得出來的才算記得，看了覺得眼熟不算」）；用一次考前重讀三遍和自我測驗的成績對比當例子；結尾連到 `[[間隔重複]]` 並說明是搭配關係。不看原書也懂。
 - **`會議結論要寫成下一步，不能只寫摘要`**：標題是完整主張；先給判斷規則（每條結論都答得出「誰、做什麼、何時」），再拿兩份會議紀錄對比。換到別的團隊也能直接引用。

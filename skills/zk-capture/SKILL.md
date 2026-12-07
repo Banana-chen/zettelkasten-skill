@@ -1,6 +1,6 @@
 ---
 name: zk-capture
-description: 卡片盒記錄員：工作中把使用者的一句話原樣存進 Obsidian inbox、收工時把專案事實寫進專案筆記、開工前從卡片盒找出相關舊卡。當使用者說「記一下」「先存起來」「先幫我起草」、說收工了要記下做了什麼、或要開始做某件事想先複習時使用。
+description: 卡片盒記錄員：工作中把使用者的一句話原樣存進 Obsidian inbox、收工時把專案事實寫進專案筆記、開工前從卡片盒找出相關舊卡。當使用者說「記一下」「先存起來」「先幫我起草」「直接幫我寫」或口述卡片要存、說收工了要記下做了什麼、或開工前想查卡片盒裡記過什麼／先複習時使用。
 ---
 
 # 卡片盒記錄員
@@ -9,7 +9,7 @@ description: 卡片盒記錄員：工作中把使用者的一句話原樣存進 
 
 ## Vault
 
-- **路徑**：使用者這次指定了 Vault 就用它，之後每個 `zk.py` 指令都加 `--vault <那個路徑>`。沒指定時，執行本 skill 目錄旁的 `../zk-box/scripts/zk.py vault`（macOS／Linux 用 `python3 -I`，Windows 用 `py -3 -I`）。找不到 Vault 時照它印的說明問使用者路徑，幫他建 `~/.config/zettelkasten/config.json`。沒有 Python 時讀那個設定檔的 `"vault"`，沒有設定檔就問。
+- **路徑**：使用者這次指定了 Vault 就用它，之後每個 `zk.py` 指令都加 `--vault <那個路徑>`；沒指定時執行本 skill 目錄旁的 `../zk-box/scripts/zk.py vault`（macOS／Linux 用 `python3 -I`，Windows 用 `py -3 -I`）。找不到 Vault 時照它印的說明問路徑，幫他建 `~/.config/zettelkasten/config.json`。沒有 Python 時讀該設定檔的 `"vault"`（沒設定檔就問），並用搜尋工具掃 Vault 裡的 `.md` 與 `[[…]]` 連結代替 `zk.py`。
 - **根目錄**：他的永久卡與 MOC，你只讀。
 - **`inbox/`**：閃念。
 - **`<專案名>/`**：只對單一專案有意義的事實，依當前工作區對應。第一次建某個專案資料夾前先問。

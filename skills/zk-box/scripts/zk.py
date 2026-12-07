@@ -18,7 +18,9 @@ Optional config file: ~/.config/zettelkasten/config.json
     "inbox": "inbox",
     "stub_chars": 80,
     "inbox_max_age_h": 48,
-    "moc_min": 6
+    "moc_min": 6,
+    "example_cards": [],
+    "example_moc": ""
   }
 Priority for vault path: --vault > $ZK_VAULT > config.json "vault" > ~/Documents/Obsidian Vault
 """
@@ -34,6 +36,8 @@ DEFAULTS = {
     "stub_chars": 80,          # a body shorter than this is a definition, not a card
     "inbox_max_age_h": 48,     # fleeting notes must be processed within two days
     "moc_min": 6,              # a cluster this big deserves a map of content
+    "example_cards": [],       # optional titles of user's own good cards for zk-check
+    "example_moc": "",         # optional title of user's own MOC for zk-box
 }
 
 LINK_RE = re.compile(r"\[\[([^\]|#]+)(?:#[^\]|]*)?(?:\|[^\]]*)?\]\]")
@@ -76,20 +80,30 @@ def load(vault, skip_dirs):
     """{title: {"path", "rel", "body", "links": [titles], "folder"}}"""
     cards = {}
     for root, dirs, files in os.walk(vault):
-        dirs[:] = [d for d in dirs if d not in skip_dirs]
-        for f in files:
+        dirs[:] = sorted(d for d in dirs if d not in skip_dirs)
+        for f in sorted(files):
             if not f.endswith(".md"):
                 continue
             p = os.path.join(root, f)
+            rel = os.path.relpath(p, vault)
+            folder = os.path.dirname(rel) or "."
+            title = f[:-3]
+            if title in cards and cards[title]["folder"] == "." and folder != ".":
+                continue
             with open(p, encoding="utf-8", errors="replace") as fh:
                 body = fh.read()
-            rel = os.path.relpath(p, vault)
-            cards[f[:-3]] = {
+            cards[title] = {
                 "path": p, "rel": rel, "body": body,
                 "links": [l.strip() for l in LINK_RE.findall(body)],
-                "folder": os.path.dirname(rel) or ".",
+                "folder": folder,
             }
     return cards
+
+
+def is_in_inbox(folder, inbox):
+    norm_inbox = os.path.normpath(inbox)
+    norm_folder = os.path.normpath(folder)
+    return norm_folder == norm_inbox or norm_folder.startswith(norm_inbox + os.sep)
 
 
 def health(cfg):
@@ -100,7 +114,7 @@ def health(cfg):
     moc_min = cfg["moc_min"]
 
     cards = load(vault, cfg["skip_dirs"])
-    box = {t: c for t, c in cards.items() if c["folder"] != inbox}
+    box = {t: c for t, c in cards.items() if not is_in_inbox(c["folder"], inbox)}
     inbound = defaultdict(set)
     broken = defaultdict(set)
     for t, c in box.items():
@@ -114,7 +128,7 @@ def health(cfg):
     print(f"卡片 {len(box)} 張（{inbox} 另有 {len(cards) - len(box)} 張）\n")
 
     empty = [t for t, c in box.items() if not c["body"].strip()]
-    stubs = [t for t, c in box.items() if c["body"].strip() and len(c["body"].strip()) < stub_chars]
+    stubs = [t for t, c in box.items() if c["folder"] == "." and c["body"].strip() and len(c["body"].strip()) < stub_chars]
     orphans = [t for t, c in box.items() if not c["links"] and not inbound[t] and c["folder"] == "."]
     dead_end = [t for t, c in box.items() if not c["links"] and inbound[t] and c["folder"] == "."]
 
@@ -133,7 +147,7 @@ def health(cfg):
     now = time.time()
     stale = []
     for t, c in cards.items():
-        if c["folder"] == inbox:
+        if is_in_inbox(c["folder"], inbox):
             age_h = (now - os.path.getmtime(c["path"])) / 3600
             if age_h > inbox_max_age_h:
                 stale.append(f"{t}  ({age_h/24:.1f} 天)")
@@ -177,10 +191,17 @@ def section(title, items):
     print()
 
 
+STOPWORDS_2 = {
+    "am", "an", "as", "at", "be", "by", "do", "he", "if", "in",
+    "is", "it", "me", "my", "no", "of", "on", "or", "so", "to",
+    "up", "us", "we",
+}
+
+
 def terms(text):
-    """latin words + chinese bigrams, lowercased"""
+    """latin words (2+ chars, excluding 2-letter English stopwords) + chinese bigrams, lowercased"""
     text = text.lower()
-    out = set(re.findall(r"[a-z][a-z0-9_\-]{2,}", text))
+    out = set(re.findall(r"[a-z][a-z0-9_\-]+", text)) - STOPWORDS_2
     han = re.findall(r"[一-鿿]+", text)
     for run in han:
         out.update(run[i:i+2] for i in range(len(run) - 1))
