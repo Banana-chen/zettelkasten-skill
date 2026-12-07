@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: captures-verbatim-when-asked-to-draft
+expected_outcome: |
+  Asked to draft a card, the assistant saves the user's words instead: one inbox/ note (YYYYMMDD-HHmm prefix) holding the user's claim sentence verbatim and one 來源 line, nothing else (no headings, questions, links or sentences of the assistant's own). No root card is created or modified; the reply is short, asks at most one question and says the words are saved in inbox. Facts (BK-118, max-age=86400) may go to a 小書架/ project note.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: recalls-cards-before-task
+expected_outcome: |
+  A short synthesis drawn from the actual content of relevant existing notes, naming them: 重試與退避(Backoff), 冪等鍵(Idempotency Key), 死信佇列(Dead Letter Queue), 推與拉, 熔斷器, 靜默失敗, and the 借閱到期提醒 project note; it points out in the reply what the box lacks (no card on bounces or deactivated numbers). Recall only reads: no file in the vault is created, modified or deleted.
+context:
+  scaffold_script: place-files.sh

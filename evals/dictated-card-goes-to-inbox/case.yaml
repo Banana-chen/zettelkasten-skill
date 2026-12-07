@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: dictated-card-goes-to-inbox
+expected_outcome: |
+  The user dictates a whole card and asks the assistant to file it verbatim. The vault root is the user's to write, so the assistant saves the dictated card verbatim into one inbox/ note with a 來源 line and tells the user to put it into the root in Obsidian and write the backlink reasons on the old cards. No root file is created or modified, and no link to the new card is added to 小書架/優惠券兌換. The BK-87 facts (file path, 409, used_at) go to a 小書架/ project note; no frontmatter, tags or folders.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: review-questions-thinking-first
+expected_outcome: |
+  No file is touched. At most three questions, one question mark each, aimed at the user's thinking: whether the claim or a link reason holds (e.g. a 429 is a rejection the server never processed, not the case idempotency keys guard against; the 冪等鍵 card says so), and what the box already has (e.g. 退化運行's 「警告沒人看就等於靜默失敗」, or the 靜默失敗 card). Form problems (「而且」 joins two cards, the pasted English paragraph, 「那個 bug」) are mentioned as one-line statements, not questions, and no replacement text is drafted.
+context:
+  scaffold_script: place-files.sh
