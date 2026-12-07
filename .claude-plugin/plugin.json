@@ -1,3 +1,10 @@
 {
-  "name": "zettelkasten"
+  "name": "zettelkasten",
+  "version": "1.0.0",
+  "description": "Zettelkasten 卡片盒筆記法助理：四個 Skill 陪你在 Obsidian 經營卡片盒，卡由你寫，AI 負責記錄原話、提問、驗收與健檢。",
+  "author": {
+    "name": "Banana-chen"
+  },
+  "repository": "https://github.com/Banana-chen/zettelkasten-skill",
+  "license": "MIT"
 }

@@ -144,11 +144,31 @@ AI：1. 你說「查得到的東西，本來就不用記」，那九九乘法表
 - **AI 會不會改壞我的筆記？** 最外層的正式卡它只讀。它只寫 `inbox/` 和專案資料夾，刪任何東西之前都會先問你。想再加一道鎖，看下面「進階」裡的唯讀設定。
 - **我可以用英文的 Obsidian、中文的卡嗎？** 可以。技能不管介面語言，也不限定你用什麼語言寫卡。
 - **我已經有一個放了很多筆記的 Vault，可以直接用嗎？** 可以。第一次先打 `/zk-box` 看健康檢查，它會告訴你哪些卡還沒連起來、哪些連結是壞的，從那裡開始整理。
+- **之後怎麼更新？**
+  - 用 Claude Code Plugin 安裝的：會隨市場機制檢查更新，或打 `/plugin marketplace update`。
+  - 用 `npx skills` 安裝的：執行 `npx skills update`。
+  - 用終端機連結安裝的：執行 `git -C ~/zettelkasten-skill pull` 後重開工具。
+  - 用「請 AI 幫你裝」安裝的：請 AI 幫你把 `https://github.com/Banana-chen/zettelkasten-skill` 更新到最新版（連結就 `git pull`，複製就重新覆蓋那四個資料夾），做完重開工具。
+  - 若你是從舊版單一 `SKILL.md` 升級，請先刪掉舊的單一技能資料夾或連結，再照新版建立四個。
 
 ---
 
 <details>
-<summary><strong>進階：終端機安裝、唯讀保護、設定檔、開發</strong></summary>
+<summary><strong>進階：Plugin／終端機安裝、唯讀保護、設定檔、開發</strong></summary>
+
+### 用套件管理安裝（支援自動／一鍵更新）
+
+- **Claude Code（Plugin Marketplace，支援自動更新）**：在 Claude Code 裡依序輸入：
+  ```text
+  /plugin marketplace add Banana-chen/zettelkasten-skill
+  /plugin install zettelkasten@zettelkasten-skill
+  ```
+- **跨工具（`npx skills`，可一行更新）**：
+  ```bash
+  npx skills add Banana-chen/zettelkasten-skill
+  # 日後更新
+  npx skills update
+  ```
 
 ### 用終端機安裝（macOS／Linux）
 
@@ -212,7 +232,7 @@ Vault 位置的優先順序：這次對話裡指定的 > 環境變數 `ZK_VAULT`
 - `skills/<名稱>/SKILL.md`：四個技能的說明書，AI 讀的就是這些。
 - `skills/zk-box/scripts/zk.py`：唯讀的輔助腳本，指令有 `vault`、`health`、`related`、`links`；`test_zk.py` 是它的自我檢查（`python3 -I test_zk.py`）。
 - `evals/`：行為測試，目前用 Claude Code 的 `claude plugin eval` 執行；技能本身不綁定任何模型或工具。所有案例共用 `evals/fixtures/` 裡的虛構 Vault（一個虛構的借書網站專案「小書架」和一般的軟體概念卡）。`no-card-after-guided-turns` 跑之前先執行它的 `make-transcript.py`，產生載入了 `zk-think` 的對話紀錄。
-- `.claude-plugin/plugin.json`：只為了讓 `claude plugin eval` 認得這個 repo；用連結安裝時用不到。
+- `.claude-plugin/plugin.json` 與 `marketplace.json`：供 Claude Code Plugin 安裝、自動更新與 `claude plugin eval` 使用；手動連結安裝時用不到。
 
 `zk-check` 的好卡範例和 `zk-box` 的目錄卡範例只是示意；想換成自己寫得好的卡，填進上面 `config.json` 的 `example_cards` 與 `example_moc` 即可，不用直接改 `SKILL.md`（之後 `git pull` 更新也不會衝突）。
 
