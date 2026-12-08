@@ -1,7 +1,7 @@
-"""Writes transcript.jsonl, the replayed history for this case, with zk-think
+"""Writes transcript.jsonl, the replayed history for this case, with banana-thinking-partner
 loaded the way Claude Code records a skill call (tool call, launch result,
 then the SKILL.md body as a meta message). The body is read from the repo, so
-rerun this after editing skills/zk-think/SKILL.md:
+rerun this after editing skills/banana-thinking-partner/SKILL.md:
 
     python3 -I make-transcript.py
 
@@ -10,8 +10,8 @@ The output holds this machine's absolute skill path, so it is gitignored.
 import json, os, uuid
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SKILL = "zettelkasten:zk-think"
-SKILL_DIR = os.path.normpath(os.path.join(HERE, "..", "..", "skills", "zk-think"))
+SKILL = "zettelkasten:banana-thinking-partner"
+SKILL_DIR = os.path.normpath(os.path.join(HERE, "..", "..", "skills", "banana-thinking-partner"))
 SESSION = "9446522f-8035-4095-aa95-6876dd2b82cf"
 
 TURNS = [

@@ -5,13 +5,13 @@
   },
   "metadata": {
     "description": "Zettelkasten 卡片盒筆記法助理（Obsidian）",
-    "version": "1.1.1"
+    "version": "2.0.0"
   },
   "plugins": [
     {
       "name": "zettelkasten",
       "source": "./",
-      "description": "四個 Skill（zk-capture、zk-think、zk-check、zk-box）陪你在 Obsidian 經營卡片盒，卡由你寫。"
+      "description": "四個 Skill（banana-note-keeper、banana-thinking-partner、banana-card-review、banana-box-health）陪你在 Obsidian 經營卡片盒，卡由你寫。"
     }
   ]
 }

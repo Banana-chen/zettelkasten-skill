@@ -36,8 +36,8 @@ DEFAULTS = {
     "stub_chars": 80,          # a body shorter than this is a definition, not a card
     "inbox_max_age_h": 48,     # fleeting notes must be processed within two days
     "moc_min": 6,              # a cluster this big deserves a map of content
-    "example_cards": [],       # optional titles of user's own good cards for zk-check
-    "example_moc": "",         # optional title of user's own MOC for zk-box
+    "example_cards": [],       # optional titles of user's own good cards for banana-card-review
+    "example_moc": "",         # optional title of user's own MOC for banana-box-health
 }
 
 LINK_RE = re.compile(r"\[\[([^\]|#]+)(?:#[^\]|]*)?(?:\|[^\]]*)?\]\]")

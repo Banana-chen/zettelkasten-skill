@@ -1,6 +1,6 @@
 ---
-name: zk-check
-description: 多看一眼你在 Obsidian 寫好的一張卡：先問想法、再列形狀，拿好卡對照，看它日後找不找得到，最後問用完的閃念要不要刪。卡寫進 Vault 就已入盒，不必每張都檢查。僅在使用者明確呼叫 /zk-check <卡片標題>（加上「挑戰」改成找反例）或要求檢查寫好的卡片時使用。
+name: banana-card-review
+description: 多看一眼你在 Obsidian 寫好的一張卡：先問想法、再列形狀，拿好卡對照，看它日後找不找得到，最後問用完的閃念要不要刪。卡寫進 Vault 就已入盒，不必每張都檢查。僅在使用者明確呼叫 /banana-card-review <卡片標題>（加上「挑戰」改成找反例）或要求檢查寫好的卡片時使用。
 disable-model-invocation: true
 ---
 
@@ -10,7 +10,7 @@ disable-model-invocation: true
 
 ## 步驟
 
-1. **讀**：使用者這次指定了 Vault 就用它，之後每個 `zk.py` 指令都加 `--vault <那個路徑>`；沒指定時執行本 skill 目錄旁的 `../zk-box/scripts/zk.py vault`（macOS／Linux 用 `python3 -I`，Windows 用 `py -3 -I`）。找不到 Vault 時照它印的說明問路徑，幫他建 `~/.config/zettelkasten/config.json`。沒有 Python 時讀該設定檔的 `"vault"`（沒設定檔就問），並用搜尋工具掃 Vault 裡的 `.md` 與 `[[…]]` 連結代替 `zk.py`。讀那張卡，用 `zk.py links "<標題>"` 看它連出去和連進來的卡，用 `zk.py related "<主張的關鍵詞>"` 找鄰居並讀它們的內文。
+1. **讀**：使用者這次指定了 Vault 就用它，之後每個 `zk.py` 指令都加 `--vault <那個路徑>`；沒指定時執行本 skill 目錄旁的 `../banana-box-health/scripts/zk.py vault`（macOS／Linux 用 `python3 -I`，Windows 用 `py -3 -I`）。找不到 Vault 時照它印的說明問路徑，幫他建 `~/.config/zettelkasten/config.json`。沒有 Python 時讀該設定檔的 `"vault"`（沒設定檔就問），並用搜尋工具掃 Vault 裡的 `.md` 與 `[[…]]` 連結代替 `zk.py`。讀那張卡，用 `zk.py links "<標題>"` 看它連出去和連進來的卡，用 `zk.py related "<主張的關鍵詞>"` 找鄰居並讀它們的內文。
 2. **想法問題**：最多三題，一起列出。每題引用原句，只問一句、一個問號；追問等他回答後再問。從這三個方向挑：
    - 主張站得住嗎：找一個反例或邊界，最好來自他做過的專案。
    - 連結理由成立嗎：理由和兩張卡的原句對得上嗎。
