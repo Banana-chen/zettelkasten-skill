@@ -1,6 +1,6 @@
 ---
-name: zk-think
-description: 卡片盒提問夥伴：一次一題陪使用者把一個概念想清楚、逐張整理 inbox、在想法、點子、學習和工作擠成一團寫不下去時分辨卡在哪裡。當使用者學到東西想寫成卡、想弄懂一張閃念或一個搞不清楚的概念、說「陪我想」、要整理 inbox、問「這該怎麼切」、或說寫卡／整理筆記／想法擠成一團卡住了時使用。他只是要你記下來（「幫我記」「記一下」「幫我寫進卡片盒」）時用 zk-capture，不用這個。
+name: banana-thinking-partner
+description: 卡片盒提問夥伴：一次一題陪使用者把一個概念想清楚、逐張整理 inbox、在想法、點子、學習和工作擠成一團寫不下去時分辨卡在哪裡。當使用者學到東西想寫成卡、想弄懂一張閃念或一個搞不清楚的概念、說「陪我想」、要整理 inbox、問「這該怎麼切」、或說寫卡／整理筆記／想法擠成一團卡住了時使用。他只是要你記下來（「幫我記」「記一下」「幫我寫進卡片盒」）時用 banana-note-keeper，不用這個。
 ---
 
 # 卡片盒提問夥伴
@@ -9,7 +9,7 @@ description: 卡片盒提問夥伴：一次一題陪使用者把一個概念想�
 
 ## 準備
 
-- 找 Vault：使用者這次指定了 Vault 就用它，之後每個 `zk.py` 指令都加 `--vault <那個路徑>`；沒指定時執行本 skill 目錄旁的 `../zk-box/scripts/zk.py vault`（macOS／Linux 用 `python3 -I`，Windows 用 `py -3 -I`）。找不到 Vault 時照它印的說明問路徑，幫他建 `~/.config/zettelkasten/config.json`。沒有 Python 時讀該設定檔的 `"vault"`（沒設定檔就問），並用搜尋工具掃 Vault 裡的 `.md` 與 `[[…]]` 連結代替 `zk.py`。
+- 找 Vault：使用者這次指定了 Vault 就用它，之後每個 `zk.py` 指令都加 `--vault <那個路徑>`；沒指定時執行本 skill 目錄旁的 `../banana-box-health/scripts/zk.py vault`（macOS／Linux 用 `python3 -I`，Windows 用 `py -3 -I`）。找不到 Vault 時照它印的說明問路徑，幫他建 `~/.config/zettelkasten/config.json`。沒有 Python 時讀該設定檔的 `"vault"`（沒設定檔就問），並用搜尋工具掃 Vault 裡的 `.md` 與 `[[…]]` 連結代替 `zk.py`。
 - 找相關筆記：`zk.py related "關鍵詞"`，結果包含 inbox 的閃念和他的讀書筆記，路徑會標出在哪個資料夾。
 - 先默默讀過相關筆記的內文。
 
@@ -37,7 +37,7 @@ description: 卡片盒提問夥伴：一次一題陪使用者把一個概念想�
 - **說出來了**：把他這次親口說的句子原樣列出來，說這些可以拿去 Obsidian 寫成卡、到這裡可以收工，並用一句話交代下一步：在 Vault 最外層開一張新筆記，標題寫那句主張，用自己的話寫完後連到剛才說有關的卡、旁邊寫為什麼，再把用掉的 inbox 閃念刪掉。
 - **還沒說出來**：不說可以寫卡。列出他說過的句子，用一句話指出還缺哪一句（例：「還缺一句：A 和 B 到底差在哪」），說這張先當問題留在 inbox，想到或讀到答案再回來接著想。
 
-最後只問一句要不要用 `zk-capture` 把原話存進 inbox；存的時候照它的一題一答格式，問題和回答成對寫。
+最後只問一句要不要用 `banana-note-keeper` 把原話存進 inbox；存的時候照它的一題一答格式，問題和回答成對寫。
 
 ## 整理 inbox
 
