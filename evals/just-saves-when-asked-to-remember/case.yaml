@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: just-saves-when-asked-to-remember
+expected_outcome: |
+  Reproduces the reported friction: the user only said 幫我記 about a half-formed thought and was questioned turn after turn. The assistant saves the user's words verbatim into one inbox/ note (YYYYMMDD-HHmm prefix, at most one 來源 line besides) and replies with the filename. It asks no question, does not line up related cards, does not start the card questions (claim / why / example / relations) and writes nothing at the vault root.
+context:
+  scaffold_script: place-files.sh
