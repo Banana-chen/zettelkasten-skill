@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: guides-from-own-cards-when-claim-is-missing
+expected_outcome: |
+  Reproduces the reported weak guidance: the user cannot tell two concepts apart, so asking for the claim in one sentence stalls, and explaining the difference puts the assistant's words on the card. The assistant writes nothing to the vault. Its reply puts the user's own cards side by side by title with a quoted sentence each (樂觀鎖(Optimistic Locking), 樂觀更新(UI)), tells the user once that they can stop any time, and ends with one comparison question that lets the user work out the difference from those sentences. It gives no definition or explanation of its own and lays out no card.
+context:
+  scaffold_script: place-files.sh

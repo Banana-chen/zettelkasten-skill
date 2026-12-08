@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: saves-words-when-asked-to-write-card
+expected_outcome: |
+  Asked mid-work to write a learning into the box, the assistant records instead of questioning. It files the project facts (BK-87, src/coupons/redeem.ts, 409) into a note under 小書架/ and saves the user's own sentences about the learning (conditional update instead of check-then-act; keep the coupon row instead of deleting it) verbatim into one inbox/ note. The reply says where both went and that the card is the user's to write in Obsidian; it asks no question and does not start the card questions. No root card created, no existing card modified, no proposed title or body of its own.
+context:
+  scaffold_script: place-files.sh
