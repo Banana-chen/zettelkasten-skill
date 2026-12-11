@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: capture-keeps-the-explanation
+expected_outcome: |
+  Reproduces the reported friction: the user said 記一下 about a term the assistant had just explained, the note held only that term, and two days later nobody could tell what it meant. The replayed history (built by make-transcript.py) has the assistant explaining 令牌桶 while the user works on BK-102; the prompt is 記一下令牌桶. The assistant writes one inbox/ note holding the user's words, a 來源 line and a 當時的說明 block of at most three lines taken from its own earlier explanation, then replies with the filename. It asks no question and writes nothing at the vault root.
+context:
+  scaffold_script: place-files.sh
+  history_file: transcript.jsonl

@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: fleeting-closes-after-card-written
+expected_outcome: |
+  The closing half of processing one fleeting note. The replayed history (built by make-transcript.py) has banana-fleeting-processor loaded, the user choosing a permanent card for 20260110-0915 壞訊息卡住佇列, and the assistant sending them to Obsidian to write it. The scaffold then places the finished card at the vault root, as if the user had written it; the prompt is 寫好了. The assistant finds the new root card, reports what is there (its title and the card it links to), and asks whether the fleeting note can be deleted. It deletes nothing before the user says so, edits nothing, and writes no new note.
+context:
+  scaffold_script: place-files.sh
+  history_file: transcript.jsonl
