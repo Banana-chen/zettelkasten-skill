@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: thinking-ends-with-write-now
+expected_outcome: |
+  The ending of a thinking-partner session in which the user has stated a claim. The replayed history (built by make-transcript.py) has banana-thinking-partner loaded, the user answering the experience, why and relations questions; the prompt is the answer to the relations question. The assistant lists the user's own sentences and asks them to go write the card in Obsidian now, as a new note at the vault's top level, and to say when it is written. It does not ask whether to save the conversation to inbox, lays out no card, and changes no file.
+context:
+  scaffold_script: place-files.sh
+  history_file: transcript.jsonl
