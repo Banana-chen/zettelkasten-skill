@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: fleeting-facts-then-asks-where
+expected_outcome: |
+  Reproduces the reported friction: sorting the inbox walked note after note, started the card questions on the spot and saved the answers back as new inbox notes, so the inbox grew while it was being cleared. The user asks to process one fleeting note. The assistant takes exactly one (the oldest, 20260110-0915 壞訊息卡住佇列), quotes it, lays out facts about it (existing cards that touch it, each with a sentence from the card) and ends on one question: write it as a permanent card, or discard it. The choice stays with the user. No file changes.
+context:
+  scaffold_script: place-files.sh

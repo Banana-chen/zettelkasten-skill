@@ -5,13 +5,13 @@
   },
   "metadata": {
     "description": "Zettelkasten 卡片盒筆記法助理（Obsidian）",
-    "version": "2.0.0"
+    "version": "2.1.0"
   },
   "plugins": [
     {
       "name": "zettelkasten",
       "source": "./",
-      "description": "四個 Skill（banana-note-keeper、banana-thinking-partner、banana-card-review、banana-box-health）陪你在 Obsidian 經營卡片盒，卡由你寫。"
+      "description": "五個 Skill（banana-note-keeper、banana-thinking-partner、banana-fleeting-processor、banana-card-review、banana-box-health）陪你在 Obsidian 經營卡片盒，卡由你寫。"
     }
   ]
 }
