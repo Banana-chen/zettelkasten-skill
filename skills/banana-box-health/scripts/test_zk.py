@@ -71,7 +71,7 @@ class ZkCli(unittest.TestCase):
     def test_health_treats_nested_inbox_folders_as_inbox(self):
         write(self.vault, "inbox/sub/舊閃念.md", "")
         old_path = os.path.join(self.vault, "inbox/sub/舊閃念.md")
-        old_time = os.path.getmtime(old_path) - 72 * 3600
+        old_time = os.path.getmtime(old_path) - 15 * 24 * 3600  # past the 14-day default
         os.utime(old_path, (old_time, old_time))
         code, out = zk(self.vault, "health")
         self.assertEqual(code, 0)

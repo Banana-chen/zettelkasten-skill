@@ -17,7 +17,7 @@ Optional config file: ~/.config/zettelkasten/config.json
     "skip_dirs": ["private", "journal"],
     "inbox": "inbox",
     "stub_chars": 80,
-    "inbox_max_age_h": 48,
+    "inbox_max_age_h": 336,
     "moc_min": 6,
     "example_cards": [],
     "example_moc": ""
@@ -34,7 +34,7 @@ DEFAULTS = {
     "skip_dirs": [],
     "inbox": "inbox",
     "stub_chars": 80,          # a body shorter than this is a definition, not a card
-    "inbox_max_age_h": 48,     # fleeting notes must be processed within two days
+    "inbox_max_age_h": 336,    # 14 days: a fleeting note older than this shows as overdue
     "moc_min": 6,              # a cluster this big deserves a map of content
     "example_cards": [],       # optional titles of user's own good cards for banana-card-review
     "example_moc": "",         # optional title of user's own MOC for banana-box-health
@@ -151,7 +151,8 @@ def health(cfg):
             age_h = (now - os.path.getmtime(c["path"])) / 3600
             if age_h > inbox_max_age_h:
                 stale.append(f"{t}  ({age_h/24:.1f} 天)")
-    section(f"{inbox} 逾期（> {inbox_max_age_h} 小時未處理）", stale)
+    limit = f"{inbox_max_age_h // 24} 天" if inbox_max_age_h % 24 == 0 else f"{inbox_max_age_h} 小時"
+    section(f"{inbox} 逾期（> {limit}未處理）", stale)
 
     # clusters: connected components over undirected links among root + project notes
     adj = defaultdict(set)

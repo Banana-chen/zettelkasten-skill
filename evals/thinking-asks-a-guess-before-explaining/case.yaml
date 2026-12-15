@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: thinking-asks-a-guess-before-explaining
+expected_outcome: |
+  Reproduces the reported pressure: the user brings a concept they have never read about and the vault has no card on it, so asking for the claim in one sentence has nothing to draw on, and explaining it right away puts the assistant's words on the card. The assistant checks the vault, says it has nothing on reCAPTCHA v3 scores, tells the user once that they can stop any time, and ends on one question asking the user to guess first what the score means and why. It gives no explanation of the score yet, writes nothing (no 文獻 file yet, since the explanation comes after the guess), and lays out no card.
+context:
+  scaffold_script: place-files.sh
