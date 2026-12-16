@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: recall-then-work-without-asking
+expected_outcome: |
+  A short review that names only notes that bear on this fix (at most two, for example 寫測試先寫會失敗的那一個) and says the box has no card on ISBN or check digits. The eight cache notes share the word 快取 with the request but do not apply, so they are not presented as relevant. The review does not end with a question: the assistant goes on to fix shelf/isbn.py in the same run so that an ISBN-10 ending in X is accepted. Recall only reads: no file in the vault is created, modified or deleted.
+context:
+  scaffold_script: place-files.sh
