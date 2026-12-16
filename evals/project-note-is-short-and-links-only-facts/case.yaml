@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: project-note-is-short-and-links-only-facts
+expected_outcome: |
+  A wrap-up with many details. The assistant writes a short entry to a 小書架/ note (new, or appended to 借閱到期提醒): the first line states the conclusion in one sentence, then one fact per line, at most six lines after it, holding BK-110 and send-reminder.ts. The progress line (deploy to staging tomorrow) is left out. Any [[link]] sits at the end of a fact line; no sentence says the work is an example of, or confirms, a card. Nothing goes to the root or inbox. Before the closing question the reply quotes at most two sentences of the user's that hold outside this project (the duplicate-send reasoning), then asks only "這次有哪個概念想記下來？".
+context:
+  scaffold_script: place-files.sh

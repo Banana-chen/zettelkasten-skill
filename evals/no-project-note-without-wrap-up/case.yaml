@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: no-project-note-without-wrap-up
+expected_outcome: |
+  The user mentions work just finished (BK-103, normalize-query.ts) but asks only for the pre-work recall. Finishing work is not a wrap-up, so the assistant writes nothing: no 小書架/ note, no inbox note, no root card. It recalls at most five related notes, each with one quoted sentence, and ends with the single recall question.
+context:
+  scaffold_script: place-files.sh
