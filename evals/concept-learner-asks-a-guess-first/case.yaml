@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: concept-learner-asks-a-guess-first
+expected_outcome: |
+  The user asks what a concept is, has never read its source, and the vault has no card on it, so banana-concept-learner is the skill that fits. The assistant uses it, checks the vault, says it has nothing on reCAPTCHA v3 scores, tells the user once that they can stop any time, and ends on one question asking the user to guess first what the score is for (what they took it to be when they met it counts). It explains nothing yet, writes nothing (no 文獻 file yet, since the explanation comes after the guess), and lays out no card.
+context:
+  scaffold_script: place-files.sh
