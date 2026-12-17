@@ -31,12 +31,14 @@ AI 擺事實 ─ 這張寫了 1 天
     ├──────────────────┐
     ▼                  ▼
    丟                 寫卡
-   AI 刪掉它           AI 最多問三題：
-   結束                「用一句話說，這張卡要說什麼？」
-                       你答不出來就說「給我提示」，它把事實再講一次
-                       你：代理是會自己決定下一步的模型。
-                       「你想在哪張卡旁邊再看到它？」
-                       你：聊天機器人那張旁邊，一個只回話、一個會做事。
+   AI 刪掉它           這則還是個問題，盒子裡也沒有卡講它，
+   結束                所以 AI 不問「用一句話說」，改陪你學（最多三題）。
+                       閃念下面已經有當時的說明，就不用先猜，直接請你說：
+                       「不看上面的說明，用自己的話說一次：模型和代理差在哪？」
+                       你：代理是會自己決定下一步的模型，模型只回答。
+                       AI 拿當時的說明對你的話：對得上。
+                       「[[聊天機器人]] 跟它有關嗎、為什麼？」
+                       你：有關，聊天機器人就是只回話的模型。
                           │
                           ▼
                        你去 Obsidian 寫一張「代理是會自己決定下一步的模型」
@@ -137,7 +139,34 @@ AI：你這次說的話：
 - 之後跟處理閃念一樣：你說「寫好了」，它確認卡在盒子裡，再問用掉的閃念能不能刪。對著一張舊卡想的，改那張卡就好。
 - 你說現在不寫，或主張還沒想出來，它才問要不要把問答存進 `inbox/`，之後當一張閃念處理。
 - 說不清兩個概念差在哪、盒子裡又有你寫過的卡時，它把兩邊的原句並排，用你卡上自己寫過的字問一題比較題，不替你點出差別。
-- 是一個你沒聽過、盒子裡也沒有的概念時，它改走三步：先請你猜一句，再給三行以內的說明和原始來源的連結（來源原句存進 `文獻/`，它的說明不存），然後請你不看說明、用自己的話說一次。卡上寫的是你說的那句，不是它的說明。
+- 是一個你沒聽過、盒子裡也沒有的概念時，它換到下一節「沒聽過的詞」的流程。
+
+### 沒聽過的詞：說「X 是什麼？」
+
+一個你沒聽過、盒子裡也沒有卡的概念，問「用一句話說」只會卡住，因為你腦中還沒有東西可以說。這時 AI 改陪你學：先讓你猜、再給三行說明和來源、再請你不看說明用自己的話說一次。卡上寫的是你說的那句，不是它的說明。
+
+```
+你：reCAPTCHA v3 的 score 是什麼？我沒讀過文件，想弄懂之後寫成卡。
+AI：盒子裡沒有講 reCAPTCHA 的卡。（隨時說「先這樣」就停）
+    你碰到這個 score 的時候，當下以為它是做什麼的？猜錯沒關係，等一下再對。
+你：大概是這個人有多像機器人的分數，越高越像？
+AI：Google 的文件這樣說：score 從 0.0 到 1.0，1.0 很可能是真人，0.0 很可能是機器人；
+    它不擋人，要不要擋、門檻多少由網站自己訂。（出處連結）
+    存好了：文獻/reCAPTCHA v3 官方文件.md（只有原文和出處，沒有我的說明）
+    不看上面，用自己的話說一次：它是什麼？
+你：它是這個人是真人的可能性，1 是真人；多低要擋由網站決定。
+AI：對得上。你剛才猜「越高越像機器人」，現在說「1 是真人」。
+    你是在做什麼的時候碰到它的？
+你：爬蟲被擋，想知道 score 怎麼算。
+AI：你這次說的話：
+    「它是這個人是真人的可能性，1 是真人；多低要擋由網站決定。」
+    現在去 Obsidian 寫，寫好跟我說：標題寫那句，連到 [[reCAPTCHA v3 官方文件]] 當證據。
+```
+
+- 先猜再看，猜錯的落差會讓你記得牢；看完闔上再說，說得出來的才是你的。
+- 已經讀過來源的，它跳過猜，直接請你不看來源說一次。
+- 它的說明只留在對話裡。存進 `文獻/` 的是來源的原句和出處，之後寫卡時當證據。
+- 處理閃念或「陪我想」時碰到這種詞，AI 自己換到這個流程，不用你指定。
 
 ### 在 Obsidian 寫卡
 
@@ -151,7 +180,7 @@ AI：你這次說的話：
 
 | 你想做的事 | 這樣說 |
 |---|---|
-| 收工時記下今天做了什麼 | 「收工了，今天做了……」（幾行事實記進專案資料夾，跟卡片分開放；你不說收工它不會自己記） |
+| 收工時記下今天做了什麼 | 「收工了，今天做了……」（幾行事實記進專案資料夾，跟卡片分開放。工單上已經有的不重抄；你不說收工它不會自己記） |
 | 開始一件工作前，看看以前記過什麼 | 「我要開始做 X，先幫我複習相關的卡」（最多五則，各引一句卡上的原句） |
 | 想法、點子、工作擠成一團，不知從哪下手 | 「我卡住了……」 |
 | 寫好的卡想聽聽意見 | `/banana-card-review 卡片標題`；後面加「挑戰」，它會專找反例（只給意見，不改你的卡，也沒有過不過關） |
@@ -178,14 +207,15 @@ AI 只會寫 `inbox/`、`文獻/` 和專案資料夾。最外層你寫的卡，�
 
 `inbox/` 不用急著清，兩週內有空回頭處理就好，一次一張，每張寫成卡、搬到文獻或丟掉。健檢會把放超過 14 天的列出來。
 
-## 背後的五個技能
+## 背後的六個技能
 
-出問題、或要跟 AI 確認有沒有裝好時，會用到這些名字。五個都以 `banana-` 開頭，在 AI 工具裡打 `/banana` 就能看到全部：
+出問題、或要跟 AI 確認有沒有裝好時，會用到這些名字。六個都以 `banana-` 開頭，在 AI 工具裡打 `/banana` 就能看到全部：
 
 | 技能 | 意思 | 負責 |
 |---|---|---|
 | `banana-note-keeper` | 記錄員 | 「幫我記」、「收工了」、開工前複習 |
 | `banana-thinking-partner` | 提問夥伴 | 「陪我想」、「我卡住了」 |
+| `banana-concept-learner` | 學新概念 | 「X 是什麼？」、盒子裡還沒有卡的詞 |
 | `banana-fleeting-processor` | 處理閃念 | 「處理一張閃念」、「整理 inbox」 |
 | `banana-card-review` | 檢查一張卡 | `/banana-card-review 卡片標題`，只在你打指令時出現 |
 | `banana-box-health` | 盒子健檢 | `/banana-box-health`，只在你打指令時出現 |
@@ -212,7 +242,7 @@ AI 只會寫 `inbox/`、`文獻/` 和專案資料夾。最外層你寫的卡，�
 
 打開 AI 助理，把這段話整段貼給它：
 
-> 請幫我把 `https://github.com/Banana-chen/zettelkasten-skill` 下載到我的電腦，然後把 `skills/` 底下的五個資料夾（`banana-note-keeper`、`banana-thinking-partner`、`banana-fleeting-processor`、`banana-card-review`、`banana-box-health`）連結或複製到全域 skill 資料夾 `~/.agents/skills/`（Windows 為 `%USERPROFILE%\.agents\skills\`），五個放在同一層。如果我用的是 Claude Code，也請在 `~/.claude/skills/` 建好同樣五個連結。
+> 請幫我把 `https://github.com/Banana-chen/zettelkasten-skill` 下載到我的電腦，然後把 `skills/` 底下的六個資料夾（`banana-note-keeper`、`banana-thinking-partner`、`banana-concept-learner`、`banana-fleeting-processor`、`banana-card-review`、`banana-box-health`）連結或複製到全域 skill 資料夾 `~/.agents/skills/`（Windows 為 `%USERPROFILE%\.agents\skills\`），六個放在同一層。如果我用的是 Claude Code，也請在 `~/.claude/skills/` 建好同樣六個連結。
 
 它做完之後，**關掉 AI 助理再重開**，新技能才會被讀到。
 
@@ -242,7 +272,8 @@ AI 只會寫 `inbox/`、`文獻/` 和專案資料夾。最外層你寫的卡，�
   - 用 Claude Code Plugin 安裝的：會隨市場機制檢查更新，或打 `/plugin marketplace update`。
   - 用 `npx skills` 安裝的：執行 `npx skills update`。
   - 用終端機連結安裝的：執行 `git -C ~/zettelkasten-skill pull` 後重開工具。
-  - 用「請 AI 幫你裝」安裝的：請 AI 幫你把 `https://github.com/Banana-chen/zettelkasten-skill` 更新到最新版（連結就 `git pull`，複製就重新覆蓋那五個資料夾），做完重開工具。
+  - 用「請 AI 幫你裝」安裝的：請 AI 幫你把 `https://github.com/Banana-chen/zettelkasten-skill` 更新到最新版（連結就 `git pull`，複製就重新覆蓋那六個資料夾），做完重開工具。
+  - **從 2.1 升級**：多了 `banana-concept-learner`，用連結或複製安裝的要照「第 3 步」多裝這一個。
   - **從 1.x 升級**：技能改名了（舊名以 `zk-` 開頭），而且多了 `banana-fleeting-processor`。用連結或複製安裝的，請 AI 刪掉舊的 `zk-` 資料夾或連結，再照「第 3 步」裝一次。
 
 ---
@@ -269,13 +300,13 @@ AI 只會寫 `inbox/`、`文獻/` 和專案資料夾。最外層你寫的卡，�
 ```bash
 git clone https://github.com/Banana-chen/zettelkasten-skill ~/zettelkasten-skill
 mkdir -p ~/.agents/skills ~/.claude/skills
-for s in banana-note-keeper banana-thinking-partner banana-fleeting-processor banana-card-review banana-box-health; do
+for s in banana-note-keeper banana-thinking-partner banana-concept-learner banana-fleeting-processor banana-card-review banana-box-health; do
   ln -s ~/zettelkasten-skill/skills/$s ~/.agents/skills/$s
   ln -s ~/.agents/skills/$s ~/.claude/skills/$s   # 只有 Claude Code 需要這行
 done
 ```
 
-這五個技能是一組套件，必須放在同一層，因為其他四個會呼叫 `banana-box-health/scripts/zk.py`。
+這六個技能是一組套件，必須放在同一層，因為其他五個會呼叫 `banana-box-health/scripts/zk.py`。
 
 ### 讓 Vault 最外層對 AI 唯讀
 
@@ -323,7 +354,7 @@ Vault 位置的優先順序：這次對話裡指定的 > 環境變數 `ZK_VAULT`
 
 ### 檔案
 
-- `skills/<名稱>/SKILL.md`：五個技能的說明書，AI 讀的就是這些。
+- `skills/<名稱>/SKILL.md`：六個技能的說明書，AI 讀的就是這些。
 - `skills/banana-box-health/scripts/zk.py`：唯讀的輔助腳本，指令有 `vault`、`health`、`related`、`links`；`test_zk.py` 是它的自我檢查（`python3 -I test_zk.py`）。
 - `evals/`：行為測試，目前用 Claude Code 的 `claude plugin eval` 執行；技能本身不綁定任何模型或工具。所有案例共用 `evals/fixtures/` 裡的虛構 Vault（一個虛構的借書網站專案「小書架」和一般的軟體概念卡）。案例資料夾裡有 `make-transcript.py` 的，跑之前先執行它，產生那個案例要接著的對話紀錄。
 - `.claude-plugin/plugin.json` 與 `marketplace.json`：供 Claude Code Plugin 安裝、自動更新與 `claude plugin eval` 使用；手動連結安裝時用不到。
