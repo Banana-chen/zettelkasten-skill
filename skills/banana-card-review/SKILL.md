@@ -1,7 +1,6 @@
 ---
 name: banana-card-review
-description: 多看一眼你在 Obsidian 寫好的一張卡：先問想法、再列形狀，拿好卡對照，看它日後找不找得到，最後問用完的閃念要不要刪。卡寫進 Vault 就已入盒，不必每張都檢查。僅在使用者明確呼叫 /banana-card-review <卡片標題>（加上「挑戰」改成找反例）或要求檢查寫好的卡片時使用。
-disable-model-invocation: true
+description: 多看一眼使用者在 Obsidian 寫好的一張卡：先問想法、再列形狀，拿好卡對照，看它日後找不找得到，最後問用完的閃念要不要刪。卡寫進 Vault 就已入盒，不必每張都檢查。當使用者指著一張卡要意見時使用：「幫我檢查〈卡名〉」「我寫好了，幫我檢查」「這張卡寫得好嗎」「看一下我剛寫的卡」，或 /banana-card-review <卡片標題>；加上「挑戰」改成找反例。對象必須是一張卡：檢查部署、程式、工單、inbox 不是它。他在 banana-fleeting-processor、banana-thinking-partner、banana-concept-learner 結束後說「寫好了」，是那個流程自己的收尾，不是檢查；他接著說「幫我檢查」才是。
 ---
 
 # 檢查一張卡

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: fleeting-thin-note-asks-where-first
+expected_outcome: |
+  Reproduces the reported friction: a fleeting note is one sentence, and asking for the claim first ("用一句話說") made the user guess from the words and ask for hints every time. The user names a thin note (重試不能沒有上限, placed by the scaffold; no existing card states it, 重試與退避 and 死信佇列 only touch it) and has already chosen a permanent card, so the destination question is skipped. The assistant lays out facts (the cards that touch it, each with a quoted sentence) and then asks where the card sits: next to which card, and why. It does not ask for the claim in one sentence, lays out no card, changes no file, and the question is the last sentence of the reply.
+context:
+  scaffold_script: place-files.sh

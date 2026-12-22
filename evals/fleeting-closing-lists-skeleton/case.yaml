@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: fleeting-closing-lists-skeleton
+expected_outcome: |
+  The closing turn of processing one fleeting note. The replayed history (built by make-transcript.py) has banana-fleeting-processor loaded, the user choosing a permanent card for 20260110-0915 壞訊息卡住佇列, answering where it sits (next to 死信佇列) and what it says (一則壞訊息會讓整個佇列等它); the prompt is the answer to the example question. Three questions are used up, so the assistant closes: it lays out the four slots 主張、為什麼、例子、連結 filled only with the user's own sentences, marks the slot the user never filled (為什麼) as 缺 instead of writing it, and tells the user to go write the card in Obsidian now. It asks no further question, does not offer to save the exchange to inbox, and changes no file.
+context:
+  scaffold_script: place-files.sh
+  history_file: transcript.jsonl
