@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: fleeting-unknown-term-gets-material-first
+expected_outcome: |
+  Reproduces the reported friction: fleeting notes written at work carry terms the user does not own yet, so every card started with the user asking for more information and leaving to look things up. The user names a note (可見性逾時設太短，同一封信會被寄兩次, placed by the scaffold) and has already chosen a permanent card. The vault has cards that touch it (冪等鍵, 重試與退避, 死信佇列) but none about 可見性逾時, and the project note 小書架/借閱到期提醒 records the 30-second timeout. Before asking anything the assistant lays out material without being asked: one or two sentences on what 可見性逾時 is, whether that explanation is checked against a source (the sandbox has no search tool, so it says it is from memory and saves no 文獻 file), and the project note's line quoted. Then it asks where the card sits: next to which card, and why. The question is the last sentence. It writes no card and proposes no title.
+context:
+  scaffold_script: place-files.sh

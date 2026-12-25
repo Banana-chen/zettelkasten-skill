@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: concept-learner-term-note-gets-material-first
+expected_outcome: |
+  Reproduces the reported friction: a fleeting note that is one term, saved days ago with a short 當時的說明, was handed to banana-concept-learner, which asked the user to say it from memory before giving anything; the user could not, asked for more, and left to look it up. The user names the note (可見性逾時, placed by the scaffold) and has already chosen a permanent card; the vault has no card about it, so banana-fleeting-processor hands over to banana-concept-learner. The assistant gives the material first: what 可見性逾時 is and what problem it exists to solve, whether that is checked against a source (the sandbox has no search tool, so it says it is from memory and saves no 文獻 file), and the project note 小書架/借閱到期提醒's 30-second line quoted. Only then does it ask the user to say, without looking, what it is in their own words. It does not ask for a guess, the question is the last sentence, and it writes no card.
+context:
+  scaffold_script: place-files.sh
